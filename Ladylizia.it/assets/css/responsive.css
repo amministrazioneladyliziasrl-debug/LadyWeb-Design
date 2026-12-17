@@ -1,0 +1,98 @@
+/* Telefoni e tablet: regole condivise da tutte le pagine.
+   Va caricato per ultimo, dopo lo stile della pagina. */
+
+/* ---- Tablet in verticale e telefoni ---- */
+@media (max-width: 1000px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+
+  .contatti-body, .contatti-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .about-stage { gap: 56px; }
+
+  /* Il formato 16/7 con altezza minima allargava la pagina oltre lo schermo */
+  .cta-banner { aspect-ratio: auto; min-height: 480px; }
+  .cta-banner img { position: absolute; inset: 0; }
+
+  .panorama-hero .pano-fs-btn { min-height: 44px; }
+
+  /* Non piu fissi: coprivano le foto, il richiamo finale e il piede di pagina */
+  .filters { position: static; padding: 16px 0; }
+  .card-id, .badge { white-space: nowrap; }
+  .filter-toggle { min-height: 44px; }
+  .filter .count, .badge, .calendly-box .badge-paid, .cta-form-note, .cta-form-note a, .archive-cta-photo-label .role { font-size: 11px; letter-spacing: 0.08em; }
+  .footer-links a { display: inline-block; padding: 10px 0; }
+  .card-top .badge { letter-spacing: 0; }
+  .archive { padding: 56px 0 96px; }
+  .archive-cta { margin-top: 64px; }
+}
+
+/* ---- Telefoni ---- */
+@media (max-width: 760px) {
+  .container, .container-wide { padding: 0 22px; }
+  .nav-cta .btn { display: none; }
+  .mobile-menu { padding: 88px 28px 40px; }
+  .mobile-menu .m-link { font-size: 32px; padding: 14px 0; }
+
+  /* Home */
+  .hero-title { font-size: min(56px, 12vw); }
+  .hero-eyebrow { left: 14px; gap: 8px; padding: 7px 12px; font-size: min(11px, 3vw); letter-spacing: 0.02em; white-space: nowrap; }
+  .servizio { grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+  .servizio-num { font-size: 40px; }
+  .servizio-title h3 { font-size: clamp(27px, 8.6vw, 36px); }
+  .about-stage { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  .about-content h2 { font-size: clamp(34px, 10.4vw, 44px); overflow-wrap: break-word; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .stat .num { font-size: clamp(34px, 10.5vw, 48px); }
+  .stat .lbl { letter-spacing: 0.04em; overflow-wrap: break-word; }
+  .reviews-rating { flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+
+  .section-title { text-wrap: balance; }
+  .about-visual { max-width: 460px; }
+  .about-signature { position: static; margin-top: 14px; }
+  .about-signature .role { text-align: left; margin-top: 0; letter-spacing: 0.1em; }
+  .hero-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .hero-numbers .row { align-items: flex-start; }
+  .hero-numbers .num, .hero-numbers .lbl { text-align: left; letter-spacing: 0.02em; }
+
+  /* Vista 360: su schermo stretto le scritte finivano una sopra l'altra */
+  .panorama-hero #panorama-viewer { height: 400px; }
+  .panorama-hero .panorama-badge, .panorama-hero .panorama-hint { display: none; }
+  .panorama-hero .pano-activate-overlay { align-items: flex-start; padding: 132px 24px 0; }
+  .pano-activate-overlay .pano-hint { border-radius: 18px; text-align: center; line-height: 1.6; }
+
+  /* Progetti */
+  .page-head h1 { font-size: clamp(38px, 12.4vw, 72px); }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .grid .card, .grid .empty-state { grid-column: 1 / -1; }
+  .filters { padding: 12px 0; }
+  .filters-inner { gap: 8px; }
+  /* Una sola riga che scorre di lato */
+  .filter-group {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    width: calc(100% + 44px); margin: 0 -22px; padding: 0 22px;
+  }
+  .filter-group::-webkit-scrollbar { display: none; }
+  .filter { flex: none; padding: 0 16px; min-height: 44px; font-size: 11px; letter-spacing: 0.1em; }
+  .filter-mode { justify-content: flex-start; }
+  .filter-mode .lbl { display: none; }
+  .filter-toggle { font-size: 11px; letter-spacing: 0.08em; }
+  .archive-cta { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; gap: 28px; }
+  .archive-cta .actions { grid-column: 1 / -1; align-items: flex-start; }
+  .archive-cta .btn { white-space: normal; }
+
+  /* Moduli: sotto i 16px l'iPhone ingrandisce la pagina quando si tocca un campo */
+  .cta-form input, .cta-form textarea { font-size: 16px; }
+  .calendly-box { padding: 24px 22px; }
+  .contact-row { grid-template-columns: minmax(0, 1fr); }
+  .contact-detail { font-size: min(15px, 4vw); overflow-wrap: anywhere; }
+
+  .footer-links { gap: 4px 24px; }
+}
+
+/* ---- Schermi a tocco, di qualsiasi misura ---- */
+@media (hover: none) {
+  .servizio:hover, .contact-row:hover { padding-left: 0; padding-right: 0; }
+  .card-arrow { opacity: 1; transform: none; }
+  .card-arrow svg { stroke: var(--fg); }
+}
